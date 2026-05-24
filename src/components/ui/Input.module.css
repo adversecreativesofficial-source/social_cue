@@ -1,0 +1,69 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.inputWrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--color-paper);
+  border: 1px solid rgba(30, 42, 56, 0.18);
+  border-radius: var(--radius-md);
+  padding: 0 12px;
+  transition:
+    border-color 120ms var(--ease-out),
+    box-shadow 120ms var(--ease-out);
+}
+
+.inputWrap:focus-within {
+  border-color: var(--color-controller-purple);
+  box-shadow: var(--focus-ring);
+}
+
+.input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 10px 0;
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+
+.input::placeholder {
+  color: var(--color-muted);
+}
+
+.leading,
+.trailing {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-muted);
+}
+
+.hint {
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+}
+
+.error {
+  font-size: var(--fs-xs);
+  color: var(--color-stamp-red);
+}
+
+.hasError .inputWrap {
+  border-color: var(--color-stamp-red);
+}
+
+.hasError .inputWrap:focus-within {
+  box-shadow: 0 0 0 3px rgba(199, 62, 58, 0.25);
+}

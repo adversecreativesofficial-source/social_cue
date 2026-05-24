@@ -1,0 +1,61 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 4px;
+  border-radius: var(--radius-pill);
+  background: var(--pill-bg, var(--color-paper-2));
+  color: var(--pill-fg, var(--color-ink));
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1;
+  border: 1px solid var(--pill-border, rgba(30, 42, 56, 0.1));
+  white-space: nowrap;
+}
+
+.monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--pill-fg, var(--color-ink));
+  color: var(--pill-bg, var(--color-paper));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.label {
+  padding-right: 2px;
+}
+
+.neutral {
+  --pill-bg: var(--color-paper-2);
+  --pill-fg: var(--color-ink-soft);
+}
+
+.available {
+  --pill-bg: color-mix(in srgb, var(--color-felt-green) 20%, var(--color-paper));
+  --pill-fg: var(--color-felt-green);
+  --pill-border: color-mix(in srgb, var(--color-felt-green) 30%, transparent);
+}
+
+.occupied {
+  --pill-bg: color-mix(in srgb, var(--color-stamp-red) 18%, var(--color-paper));
+  --pill-fg: var(--color-stamp-red);
+  --pill-border: color-mix(in srgb, var(--color-stamp-red) 28%, transparent);
+}
+
+.billing {
+  --pill-bg: color-mix(in srgb, var(--color-carrom-orange) 20%, var(--color-paper));
+  --pill-fg: var(--color-carrom-orange);
+  --pill-border: color-mix(in srgb, var(--color-carrom-orange) 32%, transparent);
+}
+
+.info {
+  --pill-bg: color-mix(in srgb, var(--color-controller-purple) 18%, var(--color-paper));
+  --pill-fg: var(--color-controller-purple);
+  --pill-border: color-mix(in srgb, var(--color-controller-purple) 28%, transparent);
+}

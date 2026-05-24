@@ -1,0 +1,75 @@
+.card {
+  position: relative;
+  background: var(--accent, var(--color-paper));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: var(--border-card);
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
+  isolation: isolate;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: calc(var(--radius-lg) - 6px);
+  border: 1.5px dashed rgba(30, 42, 56, 0.18);
+  pointer-events: none;
+}
+
+.padded .inner {
+  padding: var(--space-5);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.interactive {
+  cursor: pointer;
+}
+
+.interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.interactive:active {
+  transform: translateY(0);
+}
+
+.accent-paper {
+  --accent: var(--color-paper-2);
+}
+
+.accent-red {
+  --accent: color-mix(in srgb, var(--color-stamp-red) 16%, var(--color-paper-2));
+}
+
+.accent-yellow {
+  --accent: color-mix(in srgb, var(--color-stamp-yellow) 22%, var(--color-paper-2));
+}
+
+.accent-green {
+  --accent: color-mix(in srgb, var(--color-felt-green) 18%, var(--color-paper-2));
+}
+
+.accent-orange {
+  --accent: color-mix(in srgb, var(--color-carrom-orange) 18%, var(--color-paper-2));
+}
+
+.accent-purple {
+  --accent: color-mix(in srgb, var(--color-controller-purple) 18%, var(--color-paper-2));
+}
+
+.accent-ink {
+  --accent: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.accent-ink::before {
+  border-color: rgba(243, 236, 220, 0.22);
+}
