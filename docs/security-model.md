@@ -1,0 +1,54 @@
+# Security Model
+
+## Identities
+
+| Identity         | How they sign in           | What they can do                                                                                          |
+| ---------------- | -------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Anonymous        | n/a                        | Read only `public/floorStatus`. Nothing else.                                                             |
+| Whitelisted user | Google sign-in             | Promoted to `staff` or `admin` based on their `users/{uid}` doc                                           |
+| `staff`          | Whitelisted Google account | Floor / Guests / Session log / Pricing (read) / Sessions                                                  |
+| `admin`          | Whitelisted Google account | Everything `staff` can, plus Accounts / Analytics / Dashboard / Admin / Pricing (write) / table-mode flip |
+
+## How "whitelist" works
+
+`settings/whitelist.emails` holds the list of allowed addresses. **Firestore rules** read this on every request — the check is server-side. The client cannot bypass it by skipping a UI guard.
+
+A user signing in for the first time:
+
+1. Google sign-in succeeds — they have a `uid` and `email`.
+2. The client attempts to read `settings/pricing` (or any non-public doc).
+3. Rules check: is `request.auth.token.email` in `settings/whitelist.emails`?
+4. If no → read denied → app signs them out and shows a "not authorized" message.
+5. If yes → on first authorized read, a `users/{uid}` doc is created with `role: 'staff'` by default (admins are promoted manually).
+
+## Seed admin
+
+The very first admin is seeded by [`scripts/seedAdmin.ts`](../scripts/seedAdmin.ts), which uses the Firebase Admin SDK and a service-account key to:
+
+1. Add their email to `settings/whitelist.emails`.
+2. Create `users/{uid}` with `role: 'admin'`.
+
+After that, admins promote each other from the Admin page.
+
+## Public `/status` page
+
+Risky behavior in the old app: anonymous users could `onSnapshot` the `sessions/*` collection and see guest names, phone numbers, and live bills. Fixed by:
+
+1. Firestore rules deny anonymous reads on every collection except `public/floorStatus`.
+2. `public/floorStatus` is written only by the `syncFloorStatus` Cloud Function — never by the client. The function strips everything to `{ id, status }`.
+3. The `/status` route reads only that single doc.
+
+Sharing the `/status` URL is therefore equivalent to sharing what's painted on the wall.
+
+## Rules unit tests
+
+`tests/rules/*.test.ts` (run via `pnpm test:rules`) exercises the rules under each identity. Required scenarios:
+
+- Anonymous can read `public/floorStatus`; nothing else.
+- Authed-but-not-whitelisted user is denied everywhere.
+- `staff` cannot write to `accounts`, `users`, `settings/pricing`, `settings/tableModes`, `settings/whitelist`.
+- `admin` can write to all of the above.
+- Mode flip on `settings/tableModes` is denied if the relevant guarded session doc exists.
+- Only the function service account can write `public/floorStatus`.
+
+The rules file is the source of truth; if you change it, the tests must update with it.
