@@ -1,0 +1,62 @@
+import { useState } from 'react';
+import { format } from 'date-fns';
+import { useAuthContext } from '@/auth/useAuthContext';
+import { Logo } from '@/components/brand';
+import { Button } from '@/components/ui';
+import styles from './Header.module.css';
+
+interface HeaderProps {
+  onMenuClick?: () => void;
+}
+
+export function Header({ onMenuClick }: HeaderProps) {
+  const auth = useAuthContext();
+  const [busy, setBusy] = useState(false);
+
+  async function handleSignOut() {
+    setBusy(true);
+    try {
+      await auth.signOut();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <header className={styles.header}>
+      <div className={styles.left}>
+        {onMenuClick ? (
+          <button
+            type="button"
+            className={styles.menu}
+            onClick={onMenuClick}
+            aria-label="Open navigation"
+          >
+            <svg
+              width={22}
+              height={22}
+              viewBox="0 0 22 22"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path d="M3 6 H19 M3 11 H19 M3 16 H19" strokeLinecap="round" />
+            </svg>
+          </button>
+        ) : null}
+        <Logo size={32} />
+      </div>
+      <div className={styles.right}>
+        <time className={styles.date}>{format(new Date(), 'EEE, d MMM')}</time>
+        {auth.status.state === 'authed' ? (
+          <div className={styles.user}>
+            <span className={styles.email}>{auth.status.user.email}</span>
+            <Button variant="ghost" size="sm" onClick={handleSignOut} disabled={busy}>
+              Sign out
+            </Button>
+          </div>
+        ) : null}
+      </div>
+    </header>
+  );
+}
