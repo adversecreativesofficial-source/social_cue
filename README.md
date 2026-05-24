@@ -14,6 +14,8 @@ cp .env.example .env.local   # then fill in your Firebase web config
 pnpm dev
 ```
 
+**Java** is required for the Firestore emulator (used by `pnpm test:rules` and `pnpm emulators`). Install once with `brew install openjdk` and ensure `/opt/homebrew/opt/openjdk/bin` is on your PATH.
+
 ## Common scripts
 
 | Command               | What it does                                               |

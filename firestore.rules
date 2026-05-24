@@ -1,0 +1,111 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthed() {
+      return request.auth != null;
+    }
+
+    function userEmail() {
+      return request.auth.token.email;
+    }
+
+    function isWhitelisted() {
+      return isAuthed()
+        && exists(/databases/$(database)/documents/settings/whitelist)
+        && userEmail() in get(/databases/$(database)/documents/settings/whitelist).data.emails;
+    }
+
+    function userExists() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isStaff() {
+      return isWhitelisted() && userExists() && (userRole() == 'staff' || userRole() == 'admin');
+    }
+
+    function isAdmin() {
+      return isWhitelisted() && userExists() && userRole() == 'admin';
+    }
+
+    function tableModeFlipAllowed() {
+      return (request.resource.data.large == 'full'
+                && !exists(/databases/$(database)/documents/sessions/board-large-A)
+                && !exists(/databases/$(database)/documents/sessions/board-large-B))
+          || (request.resource.data.large == 'split'
+                && !exists(/databases/$(database)/documents/sessions/board-large-full));
+    }
+
+    function hasOnlyKeys(keys) {
+      return request.resource.data.keys().hasOnly(keys);
+    }
+
+    match /public/floorStatus {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /sessions/{stationId} {
+      allow read, create, update, delete: if isStaff();
+    }
+
+    match /guests/{guestId} {
+      allow read, create, update: if isStaff();
+      allow delete: if isAdmin();
+    }
+
+    match /sessionLog/{entryId} {
+      allow read: if isStaff();
+      allow create: if isStaff();
+      allow update: if isStaff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['remark']);
+      allow delete: if isAdmin();
+    }
+
+    match /accounts/{entryId} {
+      allow read: if isAdmin();
+      allow create: if isStaff() && request.resource.data.source == 'session';
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (isStaff()
+            && resource.data.source == 'session'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['remark']));
+    }
+
+    match /settings/pricing {
+      allow read: if isStaff();
+      allow write: if isAdmin();
+    }
+
+    match /settings/tableModes {
+      allow read: if isStaff();
+      allow write: if isAdmin() && tableModeFlipAllowed();
+    }
+
+    match /settings/whitelist {
+      allow read, write: if isAdmin();
+    }
+
+    match /users/{uid} {
+      allow read: if isAuthed() && request.auth.uid == uid;
+      allow read: if isAdmin();
+
+      allow create: if isAuthed()
+        && request.auth.uid == uid
+        && isWhitelisted()
+        && request.resource.data.role == 'staff'
+        && hasOnlyKeys(['uid', 'email', 'displayName', 'photoURL', 'role', 'createdAt']);
+
+      allow update, delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

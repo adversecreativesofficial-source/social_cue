@@ -16,8 +16,9 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:rules": "vitest run -c vitest.rules.config.ts",
+    "test:rules": "firebase emulators:exec --only firestore 'vitest run -c vitest.rules.config.ts'",
     "emulators": "firebase emulators:start --only firestore,auth",
+    "seed:admin": "tsx scripts/seedAdmin.ts",
     "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes",
     "deploy:hosting": "pnpm build && firebase deploy --only hosting",
     "prepare": "husky"
@@ -57,7 +58,10 @@
     "typescript-eslint": "^8.18.2",
     "vite": "^6.0.5",
     "vitest": "^3.0.5",
-    "@vitest/coverage-v8": "^3.0.5"
+    "@vitest/coverage-v8": "^3.0.5",
+    "firebase-admin": "^13.0.2",
+    "firebase-tools": "^13.29.1",
+    "tsx": "^4.19.2"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
