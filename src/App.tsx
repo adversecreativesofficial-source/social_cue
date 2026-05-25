@@ -7,6 +7,8 @@ import { LoginPage } from '@/pages/LoginPage';
 import { FloorPage } from '@/pages/FloorPage';
 import { GuestsPage } from '@/pages/GuestsPage';
 import { PricingPage } from '@/pages/PricingPage';
+import { SessionLogPage } from '@/pages/SessionLogPage';
+import { AccountsPage } from '@/pages/AccountsPage';
 import { NotFound } from '@/pages/NotFound';
 
 export function App() {
@@ -20,11 +22,11 @@ export function App() {
             <Route element={<PageLayout />}>
               <Route path="/" element={<FloorPage />} />
               <Route path="/guests" element={<GuestsPage />} />
-              <Route path="/session-log" element={<PlaceholderPage title="Session log" />} />
+              <Route path="/session-log" element={<SessionLogPage />} />
               <Route path="/pricing" element={<PricingPage />} />
 
               <Route element={<RequireAdmin />}>
-                <Route path="/accounts" element={<PlaceholderPage title="Accounts" />} />
+                <Route path="/accounts" element={<AccountsPage />} />
                 <Route path="/analytics" element={<PlaceholderPage title="Analytics" />} />
                 <Route path="/dashboard" element={<PlaceholderPage title="Dashboard" />} />
                 <Route path="/admin" element={<PlaceholderPage title="Admin" />} />
