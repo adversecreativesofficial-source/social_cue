@@ -13,4 +13,15 @@ export default defineConfig({
     port: 5173,
     strictPort: false,
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router'],
+          firebase: ['firebase/app', 'firebase/auth', 'firebase/firestore'],
+          xlsx: ['xlsx'],
+        },
+      },
+    },
+  },
 });

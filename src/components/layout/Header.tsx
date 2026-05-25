@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { format } from 'date-fns';
 import { useAuthContext } from '@/auth/useAuthContext';
 import { Logo } from '@/components/brand';
 import { Button } from '@/components/ui';
+import { useUIStore } from '@/store/useUIStore';
 import styles from './Header.module.css';
 
 interface HeaderProps {
@@ -11,7 +12,13 @@ interface HeaderProps {
 
 export function Header({ onMenuClick }: HeaderProps) {
   const auth = useAuthContext();
+  const theme = useUIStore((s) => s.theme);
+  const setTheme = useUIStore((s) => s.setTheme);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   async function handleSignOut() {
     setBusy(true);
@@ -48,6 +55,14 @@ export function Header({ onMenuClick }: HeaderProps) {
       </div>
       <div className={styles.right}>
         <time className={styles.date}>{format(new Date(), 'EEE, d MMM')}</time>
+        <button
+          type="button"
+          className={styles.themeBtn}
+          aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+          onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+        >
+          {theme === 'light' ? '☾' : '☀'}
+        </button>
         {auth.status.state === 'authed' ? (
           <div className={styles.user}>
             <span className={styles.email}>{auth.status.user.email}</span>
