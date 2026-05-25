@@ -89,7 +89,7 @@ service cloud.firestore {
 
     match /settings/tableModes {
       allow read: if isStaff();
-      allow write: if isAdmin() && tableModeFlipAllowed();
+      allow write: if isStaff() && tableModeFlipAllowed();
     }
 
     match /settings/whitelist {

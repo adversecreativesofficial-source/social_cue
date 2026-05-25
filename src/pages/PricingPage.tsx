@@ -104,7 +104,7 @@ export function PricingPage() {
 }
 
 function labelFor(key: keyof Pricing): string {
-  return key === 'ps4' ? 'PS4 room' : key === 'board' ? 'Board table' : 'Pool table';
+  return key === 'ps4' ? 'Private room' : key === 'board' ? 'Board table' : 'Pool table';
 }
 
 function accentFor(key: keyof Pricing): 'purple' | 'orange' | 'green' {

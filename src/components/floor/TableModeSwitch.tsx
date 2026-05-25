@@ -3,6 +3,7 @@ import { Button } from '@/components/ui';
 import { canFlipTo } from '@/lib/tableMode';
 import { useTableMode } from '@/hooks/useTableMode';
 import { useAuthContext } from '@/auth/useAuthContext';
+import { describeFirestoreError } from '@/lib/firestoreErrors';
 import type { Session } from '@/lib/schemas';
 import styles from './TableModeSwitch.module.css';
 
@@ -16,11 +17,11 @@ export function TableModeSwitch({ sessions }: TableModeSwitchProps) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const isAdmin = auth.status.state === 'authed' && auth.status.user.role === 'admin';
+  const signedIn = auth.status.state === 'authed';
   const target = mode === 'split' ? 'full' : 'split';
   const activeIds = [...sessions.keys()];
   const guard = canFlipTo(target, activeIds);
-  const disabled = !isAdmin || !guard.ok || busy;
+  const disabled = !signedIn || !guard.ok || busy;
 
   async function flip() {
     setError(null);
@@ -28,7 +29,11 @@ export function TableModeSwitch({ sessions }: TableModeSwitchProps) {
     try {
       await setMode(target);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not change the table mode.');
+      setError(
+        err instanceof Error
+          ? describeFirestoreError(err.message)
+          : 'Could not change the table mode.',
+      );
     } finally {
       setBusy(false);
     }
@@ -45,7 +50,7 @@ export function TableModeSwitch({ sessions }: TableModeSwitchProps) {
         variant="secondary"
         onClick={() => void flip()}
         disabled={disabled}
-        title={!isAdmin ? 'Admins only' : guard.ok ? undefined : guard.reason}
+        title={guard.ok ? undefined : guard.reason}
       >
         {busy ? 'Switching…' : target === 'full' ? 'Merge to full' : 'Split into halves'}
       </Button>

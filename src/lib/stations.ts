@@ -11,7 +11,7 @@ export interface StationDef {
   largeRole?: 'A' | 'B' | 'full';
 }
 
-const PS4: StationDef = { id: 'ps4-1', type: 'ps4', label: 'PS4 Room', shortLabel: 'PS4' };
+const PS4: StationDef = { id: 'ps4-1', type: 'ps4', label: 'Private Room', shortLabel: 'Room' };
 
 const POOL: StationDef[] = [
   { id: 'pool-1', type: 'pool', label: 'Pool 1', shortLabel: 'P1' },
