@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Button, Input } from '@/components/ui';
 import type { Guest } from '@/lib/schemas';
+import { describeFirestoreError } from '@/lib/firestoreErrors';
 import styles from './AddGuestForm.module.css';
 
 interface AddGuestFormProps {
@@ -44,7 +45,7 @@ export function AddGuestForm({
       });
       onAdded(guest);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not add guest.');
+      setError(err instanceof Error ? describeFirestoreError(err.message) : 'Could not add guest.');
     } finally {
       setBusy(false);
     }

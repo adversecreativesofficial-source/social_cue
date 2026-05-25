@@ -20,3 +20,13 @@
   color: var(--color-ink-soft);
   font-size: var(--fs-sm);
 }
+
+.error {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: color-mix(in srgb, var(--color-stamp-red) 14%, var(--color-paper));
+  color: var(--color-stamp-red);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  border: 1px solid color-mix(in srgb, var(--color-stamp-red) 30%, transparent);
+}

@@ -15,6 +15,7 @@ import {
   stopSession,
 } from '@/lib/sessionActions';
 import type { Guest, Pricing, Session, TableMode } from '@/lib/schemas';
+import { describeFirestoreError } from '@/lib/firestoreErrors';
 import { GuestPicker } from './GuestPicker';
 import { AddGuestForm } from './AddGuestForm';
 import { ActiveSessionPanel } from './ActiveSessionPanel';
@@ -23,7 +24,7 @@ import { CheckoutPanel } from './CheckoutPanel';
 export function SessionModal() {
   const activeStationId = useUIStore((s) => s.activeStationId);
   const close = useUIStore((s) => s.closeStation);
-  const sessions = useSessions();
+  const { sessions } = useSessions();
   const pricing = usePricing();
   const { mode } = useTableMode();
   const guestsHook = useGuests();
@@ -83,7 +84,9 @@ function SessionModalBody({
       });
       setAddingNew(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not start session');
+      setError(
+        err instanceof Error ? describeFirestoreError(err.message) : 'Could not start session',
+      );
     } finally {
       setBusy(false);
     }

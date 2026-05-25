@@ -4,11 +4,12 @@ import { usePricing } from '@/hooks/usePricing';
 import { useSessions } from '@/hooks/useSessions';
 import { useTableMode } from '@/hooks/useTableMode';
 import { useUIStore } from '@/store/useUIStore';
+import { describeFirestoreError } from '@/lib/firestoreErrors';
 import styles from './FloorPage.module.css';
 
 export function FloorPage() {
   const pricing = usePricing();
-  const sessions = useSessions();
+  const { sessions, error } = useSessions();
   const { mode } = useTableMode();
   const openStation = useUIStore((s) => s.openStation);
 
@@ -21,6 +22,8 @@ export function FloorPage() {
         </div>
         <TableModeSwitch sessions={sessions} />
       </header>
+
+      {error ? <p className={styles.error}>{describeFirestoreError(error)}</p> : null}
 
       <FloorPlan
         pricing={pricing}

@@ -164,7 +164,7 @@ function WhitelistCard() {
 }
 
 function TableModeOverrideCard() {
-  const sessions = useSessions();
+  const { sessions } = useSessions();
   const { mode, setMode } = useTableMode();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
