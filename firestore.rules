@@ -19,7 +19,7 @@ service cloud.firestore {
       return isAuthed()
         && exists(/databases/$(database)/documents/settings/whitelist)
         && (userEmail() in whitelistEmails()
-            || userEmail() in whitelistEmails().toSet().map(e, e.lower()));
+            || userEmail() in whitelistEmails().toSet().map(addr, addr.lower()));
     }
 
     function userExists() {
