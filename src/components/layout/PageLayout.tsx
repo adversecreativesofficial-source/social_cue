@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Outlet } from 'react-router';
 import { Header } from './Header';
 import { Sidebar } from './Sidebar';
+import { SessionModal } from '@/components/modals';
 import styles from './PageLayout.module.css';
 
 export function PageLayout() {
@@ -16,6 +17,7 @@ export function PageLayout() {
           <Outlet />
         </main>
       </div>
+      <SessionModal />
     </div>
   );
 }
