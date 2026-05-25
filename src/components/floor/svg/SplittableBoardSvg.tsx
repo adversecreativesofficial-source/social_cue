@@ -37,6 +37,14 @@ export function SplittableBoardSvg({
           strokeWidth={1.4}
         />
         <circle cx={160} cy={55} r={6} fill="white" />
+        {[
+          [22, 22],
+          [298, 22],
+          [22, 88],
+          [298, 88],
+        ].map(([cx, cy], i) => (
+          <circle key={i} cx={cx} cy={cy} r={5} fill="#2a1b0e" />
+        ))}
       </svg>
     );
   }
