@@ -8,13 +8,18 @@ service cloud.firestore {
     }
 
     function userEmail() {
-      return request.auth.token.email;
+      return request.auth.token.email.lower();
+    }
+
+    function whitelistEmails() {
+      return get(/databases/$(database)/documents/settings/whitelist).data.emails;
     }
 
     function isWhitelisted() {
       return isAuthed()
         && exists(/databases/$(database)/documents/settings/whitelist)
-        && userEmail() in get(/databases/$(database)/documents/settings/whitelist).data.emails;
+        && (userEmail() in whitelistEmails()
+            || userEmail() in whitelistEmails().toSet().map(e, e.lower()));
     }
 
     function userExists() {
