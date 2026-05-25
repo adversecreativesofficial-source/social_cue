@@ -1,0 +1,62 @@
+.floor {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    'boards'
+    'pool'
+    'ps4'
+    'service';
+}
+
+.boardStrip {
+  grid-area: boards;
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.poolColumn {
+  grid-area: pool;
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+.ps4Column {
+  grid-area: ps4;
+}
+
+.servicePoint {
+  grid-area: service;
+  text-align: center;
+  padding: var(--space-3);
+  color: var(--color-ink-soft);
+  font-size: var(--fs-sm);
+  border: 1.5px dashed rgba(30, 42, 56, 0.18);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-stamp-yellow) 18%, var(--color-paper));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  .floor {
+    grid-template-columns: 1fr 1fr 1fr 360px;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      'boards boards boards ps4'
+      'pool pool pool ps4'
+      'service service service service';
+  }
+
+  .boardStrip {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .poolColumn {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -1,0 +1,22 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.heading {
+  font-size: var(--fs-2xl);
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  color: var(--color-ink-soft);
+  font-size: var(--fs-sm);
+}

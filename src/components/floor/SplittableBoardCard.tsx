@@ -1,0 +1,106 @@
+import clsx from 'clsx';
+import { StampCard, StampPill } from '@/components/ui';
+import { SplittableBoardSvg } from './svg';
+import { StationCard } from './StationCard';
+import { useLiveTimer } from './useLiveTimer';
+import { calcBill, fmtCurrency, fmtDuration, rateForStation } from '@/lib/billing';
+import { getStation } from '@/lib/stations';
+import type { Pricing, Session, TableMode } from '@/lib/schemas';
+import styles from './SplittableBoardCard.module.css';
+
+interface SplittableBoardCardProps {
+  mode: TableMode;
+  sessions: Map<string, Session>;
+  pricing: Pricing;
+  onOpenStation: (stationId: string) => void;
+}
+
+export function SplittableBoardCard({
+  mode,
+  sessions,
+  pricing,
+  onOpenStation,
+}: SplittableBoardCardProps) {
+  const fullSession = sessions.get('board-large-full');
+  const occupied = fullSession?.status === 'active';
+  const stopped = fullSession?.status === 'stopped';
+  const startMs = fullSession?.startTime ? fullSession.startTime.toMillis() : null;
+  const liveElapsed = useLiveTimer(startMs, occupied);
+
+  if (mode === 'split') {
+    return (
+      <div className={styles.splitWrap}>
+        <StationCard
+          station={getStation('board-large-A')!}
+          session={sessions.get('board-large-A')}
+          pricing={pricing}
+          onClick={() => onOpenStation('board-large-A')}
+        />
+        <StationCard
+          station={getStation('board-large-B')!}
+          session={sessions.get('board-large-B')}
+          pricing={pricing}
+          onClick={() => onOpenStation('board-large-B')}
+        />
+      </div>
+    );
+  }
+
+  const station = getStation('board-large-full')!;
+  const idle = !fullSession;
+  const elapsedSec = occupied ? liveElapsed : (fullSession?.totalSec ?? 0);
+  const rate = rateForStation(station.id, pricing);
+  const liveBill = fullSession ? calcBill(elapsedSec, rate, fullSession.extras) : null;
+  const accent: 'paper' | 'red' | 'orange' = occupied ? 'red' : stopped ? 'orange' : 'paper';
+
+  return (
+    <StampCard
+      accent={accent}
+      interactive
+      padded={false}
+      className={clsx(styles.card, styles.full)}
+      onClick={() => onOpenStation(station.id)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') onOpenStation(station.id);
+      }}
+      aria-label={`Board 1 (full), ${idle ? 'available' : stopped ? 'billing' : 'occupied'}`}
+    >
+      <div className={styles.illustrationWrap}>
+        <SplittableBoardSvg mode="full" leftOccupied={occupied} />
+      </div>
+      <div className={styles.body}>
+        <div className={styles.headerRow}>
+          <h3 className={styles.title}>Board 1 · Full</h3>
+          <StampPill
+            tone={idle ? 'available' : stopped ? 'billing' : 'occupied'}
+            monogram={idle ? 'A' : stopped ? 'B' : 'O'}
+          >
+            {idle ? 'Available' : stopped ? 'Billing' : 'Occupied'}
+          </StampPill>
+        </div>
+        {fullSession ? (
+          <dl className={styles.meta}>
+            <div className={styles.metaRow}>
+              <dt>Guest</dt>
+              <dd>{fullSession.guestName}</dd>
+            </div>
+            <div className={styles.metaRow}>
+              <dt>Time</dt>
+              <dd className={styles.numeric}>{fmtDuration(elapsedSec)}</dd>
+            </div>
+            <div className={styles.metaRow}>
+              <dt>Bill</dt>
+              <dd className={styles.numeric}>{liveBill ? fmtCurrency(liveBill.bill) : '—'}</dd>
+            </div>
+          </dl>
+        ) : (
+          <p className={styles.idleHint}>
+            Tap to start. <strong>Full mode</strong>: 2× board rate.
+          </p>
+        )}
+      </div>
+    </StampCard>
+  );
+}
