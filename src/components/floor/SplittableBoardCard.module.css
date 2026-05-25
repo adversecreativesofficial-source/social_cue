@@ -1,16 +1,22 @@
+/* display: contents lets the two halves participate directly in the parent
+   board-strip grid, so 1A and 1B line up alongside 2/3/4 at the same width
+   instead of sharing a sub-grid. */
 .splitWrap {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-4);
-  grid-column: span 2;
+  display: contents;
 }
 
 .card {
-  grid-column: span 2;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  min-height: 240px;
+  min-height: 220px;
+}
+
+@media (min-width: 1024px) {
+  /* When merged, the full board occupies the width of 1A + 1B combined. */
+  .card {
+    grid-column: span 2;
+  }
 }
 
 .illustrationWrap {
@@ -73,10 +79,4 @@
 .idleHint {
   color: var(--color-ink-soft);
   font-size: var(--fs-sm);
-}
-
-@media (max-width: 768px) {
-  .splitWrap {
-    grid-template-columns: 1fr;
-  }
 }
