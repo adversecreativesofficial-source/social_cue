@@ -1,0 +1,63 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.heading {
+  font-size: var(--fs-2xl);
+}
+
+.lede {
+  color: var(--color-ink-soft);
+  font-size: var(--fs-sm);
+  margin-top: var(--space-1);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+
+.label {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-soft);
+  margin: 0 0 var(--space-2);
+}
+
+.current {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  margin: 0 0 var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  font-size: var(--fs-sm);
+  color: var(--color-ink-soft);
+  padding: var(--space-3) var(--space-4);
+  background: color-mix(in srgb, var(--color-carrom-orange) 12%, var(--color-paper));
+  border-radius: var(--radius-md);
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.saved {
+  color: var(--color-felt-green);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.error {
+  color: var(--color-stamp-red);
+  font-size: var(--fs-sm);
+}

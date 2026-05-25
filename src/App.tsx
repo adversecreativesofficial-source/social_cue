@@ -5,6 +5,8 @@ import { RequireAdmin } from '@/routes/RequireAdmin';
 import { PageLayout } from '@/components/layout';
 import { LoginPage } from '@/pages/LoginPage';
 import { FloorPage } from '@/pages/FloorPage';
+import { GuestsPage } from '@/pages/GuestsPage';
+import { PricingPage } from '@/pages/PricingPage';
 import { NotFound } from '@/pages/NotFound';
 
 export function App() {
@@ -17,9 +19,9 @@ export function App() {
           <Route element={<RequireAuth />}>
             <Route element={<PageLayout />}>
               <Route path="/" element={<FloorPage />} />
-              <Route path="/guests" element={<PlaceholderPage title="Guests" />} />
+              <Route path="/guests" element={<GuestsPage />} />
               <Route path="/session-log" element={<PlaceholderPage title="Session log" />} />
-              <Route path="/pricing" element={<PlaceholderPage title="Pricing" />} />
+              <Route path="/pricing" element={<PricingPage />} />
 
               <Route element={<RequireAdmin />}>
                 <Route path="/accounts" element={<PlaceholderPage title="Accounts" />} />
