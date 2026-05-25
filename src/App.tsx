@@ -12,6 +12,7 @@ import { AccountsPage } from '@/pages/AccountsPage';
 import { AnalyticsPage } from '@/pages/AnalyticsPage';
 import { DashboardPage } from '@/pages/DashboardPage';
 import { AdminPage } from '@/pages/AdminPage';
+import { StatusPage } from '@/pages/StatusPage';
 import { NotFound } from '@/pages/NotFound';
 
 export function App() {
@@ -20,6 +21,7 @@ export function App() {
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/status" element={<StatusPage />} />
 
           <Route element={<RequireAuth />}>
             <Route element={<PageLayout />}>

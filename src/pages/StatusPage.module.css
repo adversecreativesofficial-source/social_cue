@@ -1,0 +1,93 @@
+.page {
+  min-height: 100dvh;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  background:
+    radial-gradient(
+      at 20% 0%,
+      color-mix(in srgb, var(--color-stamp-yellow) 18%, transparent),
+      transparent 50%
+    ),
+    radial-gradient(
+      at 80% 100%,
+      color-mix(in srgb, var(--color-felt-green) 14%, transparent),
+      transparent 50%
+    ),
+    var(--color-paper);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.clock {
+  text-align: right;
+}
+
+.time {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.date {
+  font-size: var(--fs-sm);
+  color: var(--color-ink-soft);
+  margin: 0;
+}
+
+.summary {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+}
+
+.illustration > svg {
+  width: 100%;
+  max-height: 120px;
+}
+
+.cardFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.cardTitle {
+  font-size: var(--fs-md);
+  margin: 0;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+  font-size: var(--fs-lg);
+  color: var(--color-ink-soft);
+}

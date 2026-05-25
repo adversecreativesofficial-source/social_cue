@@ -55,12 +55,23 @@ export default tseslint.config(
     },
   },
   {
-    files: ['scripts/**/*.ts', 'functions/src/**/*.ts'],
+    files: ['scripts/**/*.ts'],
     extends: [js.configs.recommended, ...tseslint.configs.recommendedTypeChecked],
     languageOptions: {
       globals: globals.node,
       parserOptions: {
         projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+  {
+    files: ['functions/src/**/*.ts'],
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    languageOptions: {
+      globals: globals.node,
+      parserOptions: {
+        project: './functions/tsconfig.json',
         tsconfigRootDir: import.meta.dirname,
       },
     },
