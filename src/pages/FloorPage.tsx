@@ -1,4 +1,5 @@
 import { FloorPlan } from '@/components/floor';
+import { TableModeSwitch } from '@/components/floor/TableModeSwitch';
 import { usePricing } from '@/hooks/usePricing';
 import { useSessions } from '@/hooks/useSessions';
 import { useTableMode } from '@/hooks/useTableMode';
@@ -18,6 +19,7 @@ export function FloorPage() {
           <h1 className={styles.heading}>Floor</h1>
           <p className={styles.lede}>Tap any station to start, manage, or close a session.</p>
         </div>
+        <TableModeSwitch sessions={sessions} />
       </header>
 
       <FloorPlan
