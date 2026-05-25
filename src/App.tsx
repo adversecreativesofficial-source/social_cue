@@ -11,6 +11,7 @@ import { SessionLogPage } from '@/pages/SessionLogPage';
 import { AccountsPage } from '@/pages/AccountsPage';
 import { AnalyticsPage } from '@/pages/AnalyticsPage';
 import { DashboardPage } from '@/pages/DashboardPage';
+import { AdminPage } from '@/pages/AdminPage';
 import { NotFound } from '@/pages/NotFound';
 
 export function App() {
@@ -31,7 +32,7 @@ export function App() {
                 <Route path="/accounts" element={<AccountsPage />} />
                 <Route path="/analytics" element={<AnalyticsPage />} />
                 <Route path="/dashboard" element={<DashboardPage />} />
-                <Route path="/admin" element={<PlaceholderPage title="Admin" />} />
+                <Route path="/admin" element={<AdminPage />} />
               </Route>
             </Route>
           </Route>
@@ -40,14 +41,5 @@ export function App() {
         </Routes>
       </AuthProvider>
     </BrowserRouter>
-  );
-}
-
-function PlaceholderPage({ title }: { title: string }) {
-  return (
-    <section>
-      <h1>{title}</h1>
-      <p>Coming up in a later phase.</p>
-    </section>
   );
 }
