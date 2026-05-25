@@ -1,0 +1,156 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.heading {
+  font-size: var(--fs-2xl);
+}
+
+.lede {
+  color: var(--color-ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.loadOlder {
+  background: transparent;
+  border: 1px solid rgba(30, 42, 56, 0.18);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--color-ink-soft);
+}
+
+.loadOlder:hover {
+  background: var(--color-paper-2);
+}
+
+.statRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+
+.bigStat {
+  text-align: left;
+}
+
+.bigLabel {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin: 0 0 var(--space-2);
+}
+
+.bigValue {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+@media (max-width: 640px) {
+  .wide {
+    grid-column: span 1;
+  }
+}
+
+.cardHeading {
+  font-size: var(--fs-md);
+  margin: 0 0 var(--space-3);
+}
+
+.kv {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.kv li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: var(--fs-sm);
+}
+
+.muted {
+  color: var(--color-ink-soft);
+  font-style: normal;
+  font-size: var(--fs-xs);
+}
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.empty {
+  color: var(--color-ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.chart {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 4px;
+  height: 140px;
+  align-items: end;
+}
+
+.chart:has(li:nth-child(7):last-child) {
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 4px;
+}
+
+.barFill {
+  width: 100%;
+  background: linear-gradient(
+    180deg,
+    var(--color-controller-purple),
+    color-mix(in srgb, var(--color-controller-purple) 60%, var(--color-paper))
+  );
+  border-radius: 4px 4px 0 0;
+  min-height: 2px;
+  transition: height 200ms var(--ease-out);
+}
+
+.barLabel {
+  font-size: 9px;
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
